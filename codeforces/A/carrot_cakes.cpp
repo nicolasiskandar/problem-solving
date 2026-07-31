@@ -1,29 +1,26 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main()
-{
+int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
     int n, t, k, d;
     cin >> n >> t >> k >> d;
 
-    int batches = (n + k - 1) / k;
-    int time_one = batches * t;
-
-    int T = time_one - 1;
-
-    int cakes1 = (T / t) * k;
-
-    int cakes2 = 0;
-    if (T > d)
-        cakes2 = ((T - d) / t) * k;
-
-    if (cakes1 + cakes2 >= n)
-        cout << "YES\n";
-    else
-        cout << "NO\n";
+    if (k >= n)
+        cout << "NO";
+    else {
+        // If the first oven can finish baking ALL cakes before the first batch
+        // of cakes from the other then we don't need the other, else the other
+        // can catch up and beat the first as we know have two ovens that are
+        // running in parallel, so the only way the first beats the other is if
+        // he finishes before the first batch of the other
+        if (ceil((double)n / k) * t > d + t)
+            cout << "YES";
+        else
+            cout << "NO";
+    }
 
     return 0;
 }
